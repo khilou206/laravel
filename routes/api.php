@@ -1,8 +1,10 @@
 <?php
-use App\Http\Controllers\ProfileController;
+use App\Http\Controllers\UtilisateurController;
 use Illuminate\Support\Facades\Route;
 
-// هذا السطر هو المسؤول عن استقبال البيانات من React
-Route::post('/profiles', [ProfileController::class, 'store']);
+// المرحلة 1: إنشاء مستخدم جديد مع صورة
+Route::post('/utilisateurs', [UtilisateurController::class, 'store']);
 
-// وهذا السطر لجلب البيانات (اختياري للعرض)
+// المرحلة 2: تحديث اللون بناءً على الـ ID
+// نستخدم PUT أو PATCH للتحديث
+Route::patch('/utilisateurs/{id}/couleur', [UtilisateurController::class, 'updateColor']);
